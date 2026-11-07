@@ -1,0 +1,10 @@
+name = "pdftoquizlab"
+main = "src/index.js"
+compatibility_date = "2026-11-07"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true

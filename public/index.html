@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDF to Quiz Lab — Lecture PDF → MCQ + Export</title>
+  <meta name="description" content="Upload lecture PDFs or notes, get multiple-choice questions with explanations, export to Google Form or CSV. $4.99 per document." />
+  <style>
+    :root {
+      --bg:#0b1220; --card:#121a2b; --line:rgba(255,255,255,.1); --text:#eef3ff; --muted:#9aa8c7;
+      --accent:#5b8cff; --accent2:#38d6a2; --warn:#ffb020; --danger:#ff6b7a; --radius:16px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:var(--font);background:radial-gradient(1200px 600px at 10% -10%,#1a2a55 0%,var(--bg) 55%);color:var(--text);line-height:1.55}
+    a{color:inherit} .wrap{width:min(100% - 2rem,1040px);margin-inline:auto}
+    header{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+    .brand{display:flex;gap:.7rem;align-items:center;font-weight:700}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center}
+    nav{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+    nav a{color:var(--muted);font-size:.92rem;text-decoration:none}
+    nav a:hover{color:var(--text)}
+    select.lang{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:.4rem .75rem}
+    .hero{padding:2.2rem 0 1.2rem}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;padding:.25rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--accent2);font-size:.82rem;background:rgba(56,214,162,.08)}
+    h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:.8rem 0 .6rem;letter-spacing:-.02em}
+    .lead{color:var(--muted);font-size:1.05rem;max-width:52ch}
+    .grid{display:grid;grid-template-columns:1.3fr .9fr;gap:1.2rem;margin:1.6rem 0 2rem}
+    @media (max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(18,26,43,.92);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    label{display:block;font-size:.85rem;color:var(--muted);margin:.2rem 0 .35rem}
+    textarea,input[type=number]{width:100%;background:#0c1424;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:.8rem .9rem;resize:vertical}
+    .row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;margin-top:.8rem}
+    .btn{appearance:none;border:0;border-radius:12px;padding:.75rem 1rem;font-weight:650;cursor:pointer;background:linear-gradient(135deg,var(--accent),#7aa2ff);color:#fff}
+    .btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .price{font-size:1.6rem;font-weight:750}
+    .muted{color:var(--muted)} .tiny{font-size:.82rem}
+    .q{border-top:1px solid var(--line);padding:1rem 0}
+    .q:first-child{border-top:0}
+    .choices{margin:.5rem 0;padding-inline-start:1.1rem}
+    .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:2rem}
+    .page{display:none} .page.active{display:block}
+    .status{margin-top:.7rem;font-size:.9rem;color:var(--accent2)}
+    .status.err{color:var(--danger)}
+    [dir=rtl] .choices{padding-inline-start:0;padding-inline-end:1.1rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo">Q</div><div><div data-i18n="brand">PDF to Quiz Lab</div><div class="tiny muted" data-i18n="tagline">Lecture PDF → MCQ + explanations</div></div></div>
+      <nav>
+        <a href="#app" data-i18n="nav_app">Create quiz</a>
+        <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
+        <a href="#integrity" data-page="integrity" data-i18n="nav_integrity">Academic integrity</a>
+        <select class="lang" id="lang" aria-label="Language">
+          <option value="en">English</option>
+          <option value="zh">简体中文</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+        </select>
+      </nav>
+    </header>
+
+    <main id="home" class="page active">
+      <section class="hero">
+        <span class="pill" data-i18n="pill">Long-tail focused · not a generic AI quiz generator</span>
+        <h1 data-i18n="h1">Turn lecture PDFs into quizzes you can export</h1>
+        <p class="lead" data-i18n="lead">Paste notes or extracted PDF text, generate multiple-choice questions with explanations, then download CSV or prepare a Google Form import — $4.99 per document.</p>
+      </section>
+
+      <section class="grid" id="app">
+        <div class="card">
+          <label for="notes" data-i18n="label_notes">Lecture notes / PDF text</label>
+          <textarea id="notes" rows="12" data-i18n-placeholder="ph_notes" placeholder="Paste selectable text from your lecture PDF or notes…"></textarea>
+          <div class="row">
+            <div style="min-width:120px">
+              <label for="count" data-i18n="label_count">Questions</label>
+              <input id="count" type="number" min="1" max="20" value="5" />
+            </div>
+            <button class="btn" id="btnGenerate" data-i18n="btn_generate">Generate quiz</button>
+            <button class="btn secondary" id="btnSample" data-i18n="btn_sample">Load sample</button>
+          </div>
+          <div class="status" id="status" hidden></div>
+        </div>
+        <div class="card" id="pricing">
+          <div class="muted tiny" data-i18n="price_label">Per document</div>
+          <div class="price">$4.99</div>
+          <p class="muted" data-i18n="price_desc">One-time charge via Waffo (one store for this site). Preview generation works in demo mode before checkout.</p>
+          <button class="btn" id="btnPay" style="width:100%;margin-top:.8rem" data-i18n="btn_pay">Checkout $4.99</button>
+          <p class="tiny muted" style="margin-top:.7rem" data-i18n="exports">Exports: CSV · Google Form template</p>
+        </div>
+      </section>
+
+      <section class="card" id="results" hidden>
+        <h2 style="margin:0 0 .4rem;font-size:1.2rem" data-i18n="results_title">Preview</h2>
+        <div id="questions"></div>
+        <div class="actions">
+          <button class="btn secondary" id="btnCsv" data-i18n="btn_csv">Download CSV</button>
+          <button class="btn secondary" id="btnGform" data-i18n="btn_gform">Google Form CSV</button>
+        </div>
+      </section>
+    </main>
+
+    <main id="integrity" class="page">
+      <section class="hero">
+        <h1 data-i18n="ai_h1">Academic integrity policy</h1>
+        <p class="lead" data-i18n="ai_lead">PDF to Quiz Lab is a study and teaching preparation tool. It is not for cheating on live exams.</p>
+      </section>
+      <div class="card">
+        <p data-i18n="ai_p1">Use this product to turn your own lecture notes or assigned reading into practice questions, classroom formative checks, or exportable quizzes you author.</p>
+        <p data-i18n="ai_p2">Do not use it to obtain or share answers during an in-progress exam, to violate your school’s honor code, or to misrepresent AI-assisted work as fully your own when disclosure is required.</p>
+        <p data-i18n="ai_p3">You are responsible for reviewing every generated question and explanation before assigning or publishing it. Generated content can be incomplete or incorrect.</p>
+        <p><a href="#home" data-page="home" data-i18n="ai_back">← Back to app</a></p>
+      </div>
+    </main>
+
+    <footer>
+      <div data-i18n="footer">PDF to Quiz Lab · working preview on workers.dev · Waffo one-site-one-store · 8-week stop-loss if no paid orders</div>
+    </footer>
+  </div>
+
+<script>
+const I18N = {
+  en: {
+    brand:"PDF to Quiz Lab", tagline:"Lecture PDF → MCQ + explanations",
+    nav_app:"Create quiz", nav_pricing:"Pricing", nav_integrity:"Academic integrity",
+    pill:"Long-tail focused · not a generic AI quiz generator",
+    h1:"Turn lecture PDFs into quizzes you can export",
+    lead:"Paste notes or extracted PDF text, generate multiple-choice questions with explanations, then download CSV or prepare a Google Form import — $4.99 per document.",
+    label_notes:"Lecture notes / PDF text", ph_notes:"Paste selectable text from your lecture PDF or notes…",
+    label_count:"Questions", btn_generate:"Generate quiz", btn_sample:"Load sample",
+    price_label:"Per document", price_desc:"One-time charge via Waffo (one store for this site). Preview generation works in demo mode before checkout.",
+    btn_pay:"Checkout $4.99", exports:"Exports: CSV · Google Form template",
+    results_title:"Preview", btn_csv:"Download CSV", btn_gform:"Google Form CSV",
+    ai_h1:"Academic integrity policy",
+    ai_lead:"PDF to Quiz Lab is a study and teaching preparation tool. It is not for cheating on live exams.",
+    ai_p1:"Use this product to turn your own lecture notes or assigned reading into practice questions, classroom formative checks, or exportable quizzes you author.",
+    ai_p2:"Do not use it to obtain or share answers during an in-progress exam, to violate your school’s honor code, or to misrepresent AI-assisted work as fully your own when disclosure is required.",
+    ai_p3:"You are responsible for reviewing every generated question and explanation before assigning or publishing it. Generated content can be incomplete or incorrect.",
+    ai_back:"← Back to app",
+    footer:"PDF to Quiz Lab · working preview on workers.dev · Waffo one-site-one-store · 8-week stop-loss if no paid orders",
+    status_ok:"Generated {n} questions (demo mode).", status_err:"Generation failed.",
+    pay_mock:"Waffo not configured yet — checkout is a stub (HTTP 501).",
+    sample:"Mitochondria produce most of a cell’s ATP through cellular respiration. The inner membrane folds into cristae to increase surface area. ATP is the main energy currency of the cell. Photosynthesis in plants converts light energy into chemical energy stored in sugars. Enzymes lower activation energy and speed up biochemical reactions without being consumed."
+  },
+  zh: {
+    brand:"PDF to Quiz Lab", tagline:"讲义 PDF → 选择题 + 解析",
+    nav_app:"生成测验", nav_pricing:"定价", nav_integrity:"学术诚信",
+    pill:"主攻长尾 · 不硬刚通用 AI Quiz Generator",
+    h1:"把讲义 PDF 变成可导出的测验",
+    lead:"粘贴笔记或 PDF 可选中文本，生成带解析的选择题，再下载 CSV 或准备导入 Google 表单——每份文档 $4.99。",
+    label_notes:"讲义 / PDF 文本", ph_notes:"粘贴讲义 PDF 中可选中的文字…",
+    label_count:"题量", btn_generate:"生成测验", btn_sample:"载入示例",
+    price_label:"每份文档", price_desc:"通过 Waffo 一次性收款（一站一店）。结账前可用演示模式预览出题。",
+    btn_pay:"支付 $4.99", exports:"导出：CSV · Google 表单模板",
+    results_title:"预览", btn_csv:"下载 CSV", btn_gform:"Google 表单 CSV",
+    ai_h1:"学术诚信政策",
+    ai_lead:"本工具用于学习与教学备课，不是用于正在进行的考试作弊。",
+    ai_p1:"请用于把你自己的讲义或指定阅读材料变成练习题、课堂形成性检测，或你审阅后发布的测验。",
+    ai_p2:"请勿在考试进行中用它获取或传播答案，勿违反学校荣誉准则，在需要披露时勿把 AI 辅助成果完全冒充为本人独立完成。",
+    ai_p3:"布置或发布前，你有责任审阅每一道题与解析。生成内容可能不完整或不准确。",
+    ai_back:"← 返回应用",
+    footer:"PDF to Quiz Lab · workers.dev 预览 · Waffo 一站一店 · 8 周无付费订单则止损",
+    status_ok:"已生成 {n} 道题（演示模式）。", status_err:"生成失败。",
+    pay_mock:"尚未配置 Waffo——结账仍为占位（HTTP 501）。",
+    sample:"线粒体通过细胞呼吸产生细胞所需的大部分 ATP。内膜折叠形成嵴以增大表面积。ATP 是细胞的主要能量货币。植物的光合作用把光能转化为储存在糖中的化学能。酶降低活化能并加快生化反应，自身不被消耗。"
+  },
+  es: {
+    brand:"PDF to Quiz Lab", tagline:"PDF de clase → opción múltiple + explicaciones",
+    nav_app:"Crear quiz", nav_pricing:"Precio", nav_integrity:"Integridad académica",
+    pill:"Enfoque long-tail · no un generador genérico de quizzes IA",
+    h1:"Convierte PDFs de clase en quizzes exportables",
+    lead:"Pega apuntes o texto de PDF, genera preguntas de opción múltiple con explicaciones y descarga CSV o prepara Google Forms — $4.99 por documento.",
+    label_notes:"Apuntes / texto del PDF", ph_notes:"Pega texto seleccionable de tu PDF de clase…",
+    label_count:"Preguntas", btn_generate:"Generar quiz", btn_sample:"Cargar ejemplo",
+    price_label:"Por documento", price_desc:"Pago único vía Waffo (una tienda por sitio). La vista previa funciona en modo demo.",
+    btn_pay:"Pagar $4.99", exports:"Exportaciones: CSV · plantilla Google Form",
+    results_title:"Vista previa", btn_csv:"Descargar CSV", btn_gform:"CSV para Google Form",
+    ai_h1:"Política de integridad académica",
+    ai_lead:"Esta herramienta es para estudio y preparación docente, no para hacer trampa en exámenes en curso.",
+    ai_p1:"Úsala para convertir tus propios apuntes o lecturas en práctica, evaluaciones formativas o quizzes que tú autorices.",
+    ai_p2:"No la uses para obtener o compartir respuestas durante un examen, violar el código de honor, ni presentar trabajo asistido por IA como totalmente propio cuando deba divulgarse.",
+    ai_p3:"Debes revisar cada pregunta y explicación antes de asignarla o publicarla. El contenido generado puede ser incompleto o incorrecto.",
+    ai_back:"← Volver a la app",
+    footer:"PDF to Quiz Lab · vista previa workers.dev · Waffo una tienda por sitio · stop-loss a las 8 semanas sin pedidos",
+    status_ok:"Se generaron {n} preguntas (modo demo).", status_err:"Error al generar.",
+    pay_mock:"Waffo aún no configurado — el checkout es un stub (HTTP 501).",
+    sample:"Las mitocondrias producen la mayor parte del ATP celular mediante la respiración celular. La membrana interna forma crestas para aumentar la superficie. El ATP es la principal moneda energética de la célula. La fotosíntesis convierte la energía luminosa en energía química almacenada en azúcares. Las enzimas reducen la energía de activación y aceleran reacciones sin consumirse."
+  },
+  ar: {
+    brand:"PDF to Quiz Lab", tagline:"ملف المحاضرة → أسئلة اختيار من متعدد مع الشرح",
+    nav_app:"إنشاء اختبار", nav_pricing:"السعر", nav_integrity:"النزاهة الأكاديمية",
+    pill:"تركيز على الكلمات الطويلة · وليس مولّد اختبارات ذكاء اصطناعي عام",
+    h1:"حوّل ملفات المحاضرات إلى اختبارات قابلة للتصدير",
+    lead:"الصق الملاحظات أو نص PDF، أنشئ أسئلة اختيار من متعدد مع شرح، ثم نزّل CSV أو جهّز Google Form — 4.99$ لكل مستند.",
+    label_notes:"ملاحظات / نص PDF", ph_notes:"الصق نصًا قابلاً للتحديد من ملف المحاضرة…",
+    label_count:"عدد الأسئلة", btn_generate:"إنشاء الاختبار", btn_sample:"تحميل مثال",
+    price_label:"لكل مستند", price_desc:"دفعة لمرة واحدة عبر Waffo (متجر واحد لهذا الموقع). المعاينة تعمل في وضع العرض.",
+    btn_pay:"الدفع 4.99$", exports:"التصدير: CSV · قالب Google Form",
+    results_title:"معاينة", btn_csv:"تنزيل CSV", btn_gform:"CSV لـ Google Form",
+    ai_h1:"سياسة النزاهة الأكاديمية",
+    ai_lead:"هذه أداة للدراسة وتحضير التدريس، وليست للغش في الامتحانات الجارية.",
+    ai_p1:"استخدمها لتحويل ملاحظاتك أو قراءاتك إلى أسئلة تدريب أو تقييم تكويني أو اختبارات تراجعها أنت.",
+    ai_p2:"لا تستخدمها للحصول على إجابات أو مشاركتها أثناء امتحان جارٍ، أو لانتهاك ميثاق الشرف، أو لادعاء عمل بمساعدة الذكاء الاصطناعي كعمل شخصي كامل عند وجوب الإفصاح.",
+    ai_p3:"أنت مسؤول عن مراجعة كل سؤال وشرح قبل التكليف أو النشر. المحتوى المُنشأ قد يكون ناقصًا أو غير دقيق.",
+    ai_back:"→ العودة إلى التطبيق",
+    footer:"PDF to Quiz Lab · معاينة workers.dev · Waffo متجر واحد للموقع · إيقاف بعد 8 أسابيع بلا طلبات مدفوعة",
+    status_ok:"تم إنشاء {n} أسئلة (وضع العرض).", status_err:"فشل الإنشاء.",
+    pay_mock:"Waffo غير مهيأ بعد — الدفع ما زال تجريبيًا (HTTP 501).",
+    sample:"تنتج الميتوكوندريا معظم ATP الخلية عبر التنفس الخلوي. تنثني الغشاء الداخلي إلى أعراف لزيادة المساحة. ATP هو العملة الطاقية الرئيسية للخلية. تحوّل عملية البناء الضوئي طاقة الضوء إلى طاقة كيميائية مخزنة في السكريات. تخفّض الإنزيمات طاقة التنشيط وتسرّع التفاعلات دون أن تُستهلك."
+  }
+};
+
+let locale = localStorage.getItem('pql_lang') || (navigator.language||'en').slice(0,2);
+if (!I18N[locale]) locale = 'en';
+let lastQuestions = [];
+
+function t(key){ return (I18N[locale] && I18N[locale][key]) || I18N.en[key] || key; }
+
+function applyI18n(){
+  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : locale;
+  document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-placeholder')); });
+  document.getElementById('lang').value = locale;
+  document.title = t('brand') + ' — ' + t('tagline');
+}
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === name));
+}
+
+document.getElementById('lang').addEventListener('change', e => {
+  locale = e.target.value; localStorage.setItem('pql_lang', locale); applyI18n();
+  if (lastQuestions.length) renderQuestions(lastQuestions);
+});
+
+document.querySelectorAll('[data-page]').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); showPage(a.getAttribute('data-page')); });
+});
+
+document.getElementById('btnSample').onclick = () => { document.getElementById('notes').value = t('sample'); };
+
+function setStatus(msg, err){
+  const el = document.getElementById('status');
+  el.hidden = !msg; el.textContent = msg || '';
+  el.classList.toggle('err', !!err);
+}
+
+document.getElementById('btnGenerate').onclick = async () => {
+  const text = document.getElementById('notes').value;
+  const count = Number(document.getElementById('count').value || 5);
+  setStatus('…');
+  document.getElementById('btnGenerate').disabled = true;
+  try {
+    const res = await fetch('/api/generate', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ text, count }) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || data.error || 'fail');
+    lastQuestions = data.questions || [];
+    renderQuestions(lastQuestions);
+    setStatus(t('status_ok').replace('{n}', String(lastQuestions.length)));
+  } catch (e) {
+    setStatus(t('status_err') + ' ' + e.message, true);
+  } finally {
+    document.getElementById('btnGenerate').disabled = false;
+  }
+};
+
+function renderQuestions(qs){
+  const root = document.getElementById('questions');
+  document.getElementById('results').hidden = !qs.length;
+  root.innerHTML = qs.map((q,i) => `
+    <div class="q">
+      <strong>${i+1}. ${escapeHtml(q.question)}</strong>
+      <ol class="choices" type="A">${(q.choices||[]).map((c,ci)=>`<li${ci===q.answerIndex?' style="color:var(--accent2)"':''}>${escapeHtml(c)}</li>`).join('')}</ol>
+      <div class="tiny muted">${escapeHtml(q.explanation||'')}</div>
+    </div>`).join('');
+}
+
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function download(name, content, type){
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function toCsv(qs, gform){
+  const rows = gform
+    ? [['Question','Option A','Option B','Option C','Option D','Correct Answer','Explanation']]
+    : [['question','choice_a','choice_b','choice_c','choice_d','answer_index','explanation']];
+  qs.forEach(q => {
+    const c = q.choices || [];
+    const correctLetter = String.fromCharCode(65 + (q.answerIndex||0));
+    rows.push(gform
+      ? [q.question, c[0]||'', c[1]||'', c[2]||'', c[3]||'', correctLetter, q.explanation||'']
+      : [q.question, c[0]||'', c[1]||'', c[2]||'', c[3]||'', q.answerIndex, q.explanation||'']);
+  });
+  return rows.map(r => r.map(cell => '"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\n');
+}
+
+document.getElementById('btnCsv').onclick = () => download('quiz.csv', toCsv(lastQuestions,false), 'text/csv');
+document.getElementById('btnGform').onclick = () => download('google-form-quiz.csv', toCsv(lastQuestions,true), 'text/csv');
+
+document.getElementById('btnPay').onclick = async () => {
+  const res = await fetch('/api/checkout', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({ product:'pdf-to-quiz-1doc', amount:4.99 }) });
+  const data = await res.json().catch(()=>({}));
+  alert(data.message || t('pay_mock'));
+};
+
+applyI18n();
+
+// hash routing
+function syncHash(){
+  const h = (location.hash||'').replace('#','');
+  if (h === 'integrity') showPage('integrity');
+  else showPage('home');
+}
+window.addEventListener('hashchange', syncHash);
+syncHash();
+
+</script>
+</body>
+</html>

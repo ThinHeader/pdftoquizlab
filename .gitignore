@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.b64
+deploy-mcp.js
+.DS_Store
