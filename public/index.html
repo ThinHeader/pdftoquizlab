@@ -44,6 +44,11 @@
     .status{margin-top:.7rem;font-size:.9rem;color:var(--accent2)}
     .status.err{color:var(--danger)}
     [dir=rtl] .choices{padding-inline-start:0;padding-inline-end:1.1rem}
+    .faq{margin:1.6rem 0 0} .faq h2{font-size:1.25rem;margin:0 0 .8rem}
+    .faq details{border-top:1px solid var(--line);padding:.75rem 0}
+    .faq details:first-of-type{border-top:0}
+    .faq summary{cursor:pointer;font-weight:650;color:var(--text)}
+    .faq details p{margin:.45rem 0 0;color:var(--muted);font-size:.95rem}
   </style>
 </head>
 <body>
@@ -101,6 +106,30 @@
           <button class="btn secondary" id="btnGform" data-i18n="btn_gform">Google Form CSV</button>
         </div>
       </section>
+
+      <section class="card faq" id="faq">
+        <h2 data-i18n="faq_title">FAQ</h2>
+        <details open>
+          <summary data-i18n="faq_q1">What does PDF to Quiz Lab do?</summary>
+          <p data-i18n="faq_a1">Paste lecture notes or selectable PDF text to generate multiple-choice questions with explanations, then export.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_q2">How much does it cost?</summary>
+          <p data-i18n="faq_a2">$4.99 USD per document (one-time via Waffo). Demo preview works before checkout.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_q3">What can I export?</summary>
+          <p data-i18n="faq_a3">CSV for spreadsheets and a Google Form–style CSV template.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_q4">Is this for cheating on exams?</summary>
+          <p>No. It is for study and teaching prep. See Academic integrity and our <a href="/aup">Acceptable Use Policy</a>.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq_q5">Which languages are supported?</summary>
+          <p data-i18n="faq_a5">The UI supports English, Simplified Chinese, Spanish, and Arabic. Generated quiz text follows your pasted notes.</p>
+        </details>
+      </section>
     </main>
 
     <main id="integrity" class="page">
@@ -112,6 +141,7 @@
         <p data-i18n="ai_p1">Use this product to turn your own lecture notes or assigned reading into practice questions, classroom formative checks, or exportable quizzes you author.</p>
         <p data-i18n="ai_p2">Do not use it to obtain or share answers during an in-progress exam, to violate your school’s honor code, or to misrepresent AI-assisted work as fully your own when disclosure is required.</p>
         <p data-i18n="ai_p3">You are responsible for reviewing every generated question and explanation before assigning or publishing it. Generated content can be incomplete or incorrect.</p>
+        <p>Prohibited uses (including exam cheating) are listed in our <a href="/aup">Acceptable Use Policy</a>. Report abuse to <a href="mailto:support@pdftoquizlab.dongpouu.top">support@pdftoquizlab.dongpouu.top</a>.</p>
         <p><a href="#home" data-page="home" data-i18n="ai_back">← Back to app</a></p>
       </div>
     </main>
@@ -122,6 +152,7 @@
         <a href="/privacy">Privacy</a>
         <a href="/refund">Refund</a>
         <a href="/legal">Legal</a>
+        <a href="/aup">AUP</a>
         <a href="/#integrity">Integrity</a>
       </div>
     </footer>
@@ -146,7 +177,19 @@ const I18N = {
     ai_p2:"Do not use it to obtain or share answers during an in-progress exam, to violate your school’s honor code, or to misrepresent AI-assisted work as fully your own when disclosure is required.",
     ai_p3:"You are responsible for reviewing every generated question and explanation before assigning or publishing it. Generated content can be incomplete or incorrect.",
     ai_back:"← Back to app",
+    ai_aup:"Prohibited uses (including exam cheating) are listed in our Acceptable Use Policy. Report abuse to support@pdftoquizlab.dongpouu.top.",
     footer:"PDF to Quiz Lab · working preview on workers.dev · Waffo one-site-one-store · 8-week stop-loss if no paid orders",
+    faq_title:"FAQ",
+    faq_q1:"What does PDF to Quiz Lab do?",
+    faq_a1:"Paste lecture notes or selectable PDF text to generate multiple-choice questions with explanations, then export.",
+    faq_q2:"How much does it cost?",
+    faq_a2:"$4.99 USD per document (one-time via Waffo). Demo preview works before checkout.",
+    faq_q3:"What can I export?",
+    faq_a3:"CSV for spreadsheets and a Google Form–style CSV template.",
+    faq_q4:"Is this for cheating on exams?",
+    faq_a4:"No. It is for study and teaching prep. See Academic integrity and our Acceptable Use Policy.",
+    faq_q5:"Which languages are supported?",
+    faq_a5:"The UI supports English, Simplified Chinese, Spanish, and Arabic. Generated quiz text follows your pasted notes.",
     status_ok:"Generated {n} questions (demo mode).", status_err:"Generation failed.",
     pay_mock:"Waffo not configured yet — checkout is a stub (HTTP 501).",
     sample:"Mitochondria produce most of a cell’s ATP through cellular respiration. The inner membrane folds into cristae to increase surface area. ATP is the main energy currency of the cell. Photosynthesis in plants converts light energy into chemical energy stored in sugars. Enzymes lower activation energy and speed up biochemical reactions without being consumed."

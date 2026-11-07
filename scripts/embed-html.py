@@ -11,6 +11,7 @@ index_html = (PUBLIC / "index.html").read_text()
 privacy_html = (PUBLIC / "privacy.html").read_text()
 refund_html = (PUBLIC / "refund.html").read_text()
 legal_html = (PUBLIC / "legal.html").read_text()
+aup_html = (PUBLIC / "aup.html").read_text()
 
 def js_str(s):
     return json.dumps(s, ensure_ascii=False)
@@ -22,6 +23,7 @@ const INDEX_HTML = {js_str(index_html)};
 const PRIVACY_HTML = {js_str(privacy_html)};
 const REFUND_HTML = {js_str(refund_html)};
 const LEGAL_HTML = {js_str(legal_html)};
+const AUP_HTML = {js_str(aup_html)};
 
 const LEGAL_PAGES = {{
   "/privacy": PRIVACY_HTML,
@@ -32,6 +34,8 @@ const LEGAL_PAGES = {{
   "/legal.html": LEGAL_HTML,
   "/terms": LEGAL_HTML,
   "/terms.html": LEGAL_HTML,
+  "/aup": AUP_HTML,
+  "/aup.html": AUP_HTML,
 }};
 
 function html(body) {{
@@ -55,7 +59,7 @@ export default {{
         pricing: {{ perDocumentUsd: 4.99 }},
         locales: ["en", "zh", "es", "ar"],
         exports: ["csv", "google-form"],
-        pages: ["/privacy", "/refund", "/legal"],
+        pages: ["/privacy", "/refund", "/legal", "/aup"],
         productIdEnv: "WAFFO_PRODUCT_ID",
         productIdDefault: "pdf-to-quiz-1doc",
       }});
@@ -77,11 +81,14 @@ export default {{
       return html(LEGAL_PAGES[path]);
     }}
 
-    if (path === "/" || path === "/index.html" || !path.startsWith("/api/")) {{
+    if (path === "/" || path === "/index.html") {{
       return html(INDEX_HTML);
     }}
 
-    return new Response("Not found", {{ status: 404 }});
+    return new Response("Not found", {{
+      status: 404,
+      headers: {{ "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }},
+    }});
   }},
 }};
 

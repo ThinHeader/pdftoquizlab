@@ -7,8 +7,9 @@ Lecture PDF / notes → multiple-choice quiz + explanations → CSV / Google For
 
 - **Live preview:** https://pdftoquizlab.dongpouu.workers.dev
 - **Custom domain preference (not purchased yet):** `pdftoquizlab.dongpouu.top`
-- Policy pages: [/privacy](https://pdftoquizlab.dongpouu.workers.dev/privacy) · [/refund](https://pdftoquizlab.dongpouu.workers.dev/refund) · [/legal](https://pdftoquizlab.dongpouu.workers.dev/legal)
+- Policy pages: [/privacy](https://pdftoquizlab.dongpouu.workers.dev/privacy) · [/refund](https://pdftoquizlab.dongpouu.workers.dev/refund) · [/legal](https://pdftoquizlab.dongpouu.workers.dev/legal) · [/aup](https://pdftoquizlab.dongpouu.workers.dev/aup)
 - Academic integrity: https://pdftoquizlab.dongpouu.workers.dev/#integrity
+- Unknown paths return **404** (no SPA catch-all)
 
 ## Stack
 
