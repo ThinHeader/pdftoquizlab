@@ -1,26 +1,8 @@
-# pdftoquizlab (Cloudflare Worker)
+# Worker notes
 
-Live preview: https://pdftoquizlab.dongpouu.workers.dev
-
-## Features
-- Locales: English, 简体中文, Español, العربية (RTL)
-- Demo MCQ generation from pasted notes/PDF text
-- CSV + Google Form CSV export
-- $4.99/doc checkout stub (Waffo)
-- Academic integrity: `/#integrity`
-
-## Local
-```bash
-cd /workspace/quizfrompdf/worker
-npm i
-npx wrangler dev
-```
-
-## Deploy
-Prefer Cloudflare API / MCP upload (see parent deploy). Or after `wrangler login`:
-```bash
-npx wrangler deploy
-```
-
-## Secrets (later)
-`WAFFO_API_KEY` `WAFFO_PRIVATE_KEY` `WAFFO_PUBLIC_KEY` `WAFFO_MERCHANT_ID`
+- Name: `pdftoquizlab`
+- Account: `12f453f9348b662c499a12da2bdc3a8c`
+- Preview: https://pdftoquizlab.dongpouu.workers.dev
+- Preferred custom domain: pdftoquizlab.dongpouu.top
+- Rebuild embeds: `python3 scripts/embed-html.py` (from worker tree) then sync `src/` + `public/`
+- Product env: `WAFFO_PRODUCT_ID` (default `pdf-to-quiz-1doc`)
