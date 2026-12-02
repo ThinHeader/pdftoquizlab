@@ -56,3 +56,13 @@ Deploy uses Cloudflare API / MCP (wrangler may not be logged in on the shared bo
 ## Support
 
 `support@pdftoquizlab.dongpouu.top`
+
+---
+
+## Support
+
+If this project helped you, buy me a coffee:/n/n<p align="center"><img src="docs/donate.jpg" alt="WeChat tip QR" width="280"></p>
+
+## License
+
+Source available, non-commercial only: [CC BY-NC-SA 4.0](LICENSE) (Attribution-NonCommercial-ShareAlike). For commercial licensing, open an issue.
